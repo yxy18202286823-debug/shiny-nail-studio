@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>闪闪美甲屋</title>
+  <link rel="stylesheet" href="css/style.css?v=20261205s">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="logo" onclick="showSection('home')">
+      <span class="logo-icon">💅</span>
+      <span>闪闪美甲屋</span>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-target="home">店铺</button>
+      <button class="nav-btn" data-target="customers">今日客人</button>
+      <button class="nav-btn" data-target="gallery">作品画廊</button>
+    </nav>
+  </header>
+
+  <!-- 场景 1：店铺首页 -->
+  <section id="home" class="scene active">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="hero-tag">SHINY NAIL STUDIO</p>
+        <h1 class="hero-title">闪闪<span>美甲</span>屋</h1>
+        <p class="hero-desc">推开店的门，坐下来，慢慢挑一款属于自己的美甲。<br>今天的五位客人，带着各自的故事——读懂她们，为她们设计。</p>
+        <button class="big-btn" onclick="showSection('customers')">看看今日客人 →</button>
+      </div>
+      <div class="shopkeeper-area">
+        <div class="shopkeeper-stage" id="shopkeeper-stage">
+          <div class="keeper-bubble" id="keeper-bubble">欢迎光临呀～</div>
+          <div class="shopkeeper-figure" id="shopkeeper-figure">
+            <img src="assets/keeper_cutout.png" alt="店主闪闪">
+          </div>
+          <div class="keeper-shadow"></div>
+        </div>
+        <div class="keeper-name">店主 · 闪闪 <span>✦</span></div>
+      </div>
+    </div>
+    <div class="home-features">
+      <div class="feature-card"><div class="feature-icon">📖</div><h3>读她的故事</h3><p>每位客人都有性格和穿搭，等你来读懂</p></div>
+      <div class="feature-card"><div class="feature-icon">💅</div><h3>亲手设计</h3><p>修型、涂色、图案、装饰，一步步完成</p></div>
+      <div class="feature-card"><div class="feature-icon">🖼️</div><h3>收藏作品</h3><p>把满意的作品存进画廊，随时回看</p></div>
+    </div>
+  </section>
+
+  <!-- 场景 2：顾客接待 -->
+  <section id="customers" class="scene">
+    <div class="section-heading">
+      <h2>今日客人</h2>
+      <p>点击一位客人，看看她的完整造型与故事</p>
+    </div>
+    <div class="customer-grid" id="customer-grid"></div>
+
+    <div class="modal-backdrop" id="customer-modal" onclick="closeModal(event)">
+      <div class="modal-card" id="modal-card">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-figure" id="modal-figure"></div>
+        <h3 id="modal-name"></h3>
+        <p class="modal-title" id="modal-title"></p>
+        <div class="story-box">
+          <p class="story-label">她的故事</p>
+          <div class="speech-bubble" id="modal-quote"></div>
+        </div>
+        <div class="style-info">
+          <div><span class="info-label">穿搭</span><span id="modal-outfit"></span></div>
+          <div><span class="info-label">发型</span><span id="modal-hair"></span></div>
+          <div><span class="info-label">性格</span><span id="modal-personality"></span></div>
+        </div>
+        <div class="style-tags" id="modal-tags"></div>
+        <button class="big-btn" onclick="startManicure()">为她设计美甲 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场景 3：美甲工作台 -->
+  <section id="workbench" class="scene">
+    <div class="wb-bar">
+      <button class="wb-back" onclick="leaveWorkbench()">← 客人</button>
+      <div class="wb-steps" id="wb-steps"></div>
+      <div class="wb-cust" id="wb-cust"></div>
+    </div>
+
+    <div class="wb-main">
+      <div class="wb-stage">
+        <div class="wb-hand-wrap" id="wb-hand"></div>
+        <div class="wb-lamp" id="wb-lamp">
+          <div class="lamp-glow"></div>
+          <span>照灯中…</span>
+        </div>
+      </div>
+      <aside class="wb-panel" id="wb-panel"></aside>
+    </div>
+
+    <div class="wb-foot">
+      <button class="ghost-btn" id="wb-undo" onclick="wbUndo()">↩ 撤销</button>
+      <div class="wb-nav">
+        <button class="ghost-btn" id="wb-prev" onclick="wbPrev()">上一步</button>
+        <button class="big-btn" id="wb-next" onclick="wbNext()">下一步</button>
+      </div>
+    </div>
+
+    <!-- 成品弹窗 -->
+    <div class="modal-backdrop" id="finish-modal" onclick="closeFinish(event)">
+      <div class="finish-card">
+        <div class="finish-stars" id="finish-stars"></div>
+        <h3 id="finish-name"></h3>
+        <p class="finish-sub" id="finish-sub"></p>
+        <div class="finish-preview" id="finish-preview"></div>
+        <p class="finish-comment" id="finish-comment"></p>
+        <div class="finish-actions">
+          <button class="big-btn" onclick="saveToGallery()">收入画廊 ♡</button>
+          <button class="ghost-btn" onclick="closeFinish()">再改改</button>
+          <button class="ghost-btn" onclick="leaveWorkbench()">换客人</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场景 4：作品画廊 -->
+  <section id="gallery" class="scene">
+    <div class="section-heading">
+      <h2>作品画廊</h2>
+      <p>你完成的作品都会收藏在这里</p>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+
+  <footer class="site-footer">
+    <p>💅 闪闪美甲屋 · 用 HTML / CSS / JavaScript 制作</p>
+  </footer>
+
+  <script src="js/app.js?v=20261205s"></script>
+</body>
+</html>
